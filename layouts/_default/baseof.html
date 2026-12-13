@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ .Language }}">
+    <head>
+        <meta charset="ascii">
+        <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+        <meta name="robots" content="index, follow">
+        <meta name="color-scheme" content="light dark">
+        <script>
+            const savedTheme = localStorage.getItem('theme');
+            const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const initialTheme = savedTheme || (systemDark ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', initialTheme);
+        </script>
+
+        <title>{{ .Title }}</title>
+
+        <link rel="preload" href="/fonts/SuisseIntl-Regular-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+        <link rel="preload" href="/fonts/GTMechanikMono-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+
+        {{ $css := resources.Get "style.css" }}
+        {{ if hugo.IsProduction }}
+            {{ $css = $css | fingerprint | minify }}
+        {{ end }}
+        <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous"/>
+
+    </head>
+
+    <body>
+        {{ partial "navbar.html" . }}
+        {{ block "main" . }}{{ end }}
+        {{ partial "footer.html" . }}
+    </body>
+</html>

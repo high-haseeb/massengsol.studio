@@ -1,0 +1,15 @@
+title   = "Mass Engineering Solutions"
+baseURL = "massengsol.studio"
+locale  = "en"
+
+[params]
+author      = "Haseeb Khaild <haseebk@duck.com>"
+description = "Mass Engineering Solutions | Architecture Design | Interior Design | 3D Visualization | Project Management | Map Approval Services | Consultaion & Planning"
+location    = "Lahore, Pakistan"
+address = "Fort Villas, DHA, Lahore"
+email = "hello@example.com"
+phone = "+923001234567"
+
+[[social]]
+instagram = "instagram.com/massengsol"
+facebook  = "facebook.com/massengsol"

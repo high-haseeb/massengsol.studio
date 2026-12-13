@@ -1,0 +1,63 @@
+<header>
+    <nav>
+        <div class="logo"><a href="/">{{ .Name }}<a/></div>
+
+        <button class="menu-toggle">
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M3.5 7.25h13"></path>  {{/* bar-top */}}
+                <path d="M3.5 12.75h13"></path> {{/* bar-bottom */}}
+            </svg>
+        </button>
+
+        <div class="menu">
+            <a href="/projects">projects</a>
+            <a href="/services">services</a>
+            <a href="/about">about</a>
+            <a href="/contact">contact</a>
+            <button id="theme-toggle">light</button>
+        </div>
+
+        <script>
+            /* theme-toggle */ {
+            const root = document.documentElement;
+                const saved = localStorage.getItem("theme");
+                const toggle = document.getElementById("theme-toggle");
+                toggle.innerText = saved;
+                if (saved) root.dataset.theme = saved;
+                toggle.addEventListener("click", () => {
+                    const current = root.dataset.theme ||
+                        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+                    const next = current === "dark" ? "light" : "dark";
+                    root.dataset.theme = next;
+                    toggle.innerText = next;
+                    localStorage.setItem("theme", next);
+                });
+            }
+
+            /* menu-toggle */ {
+                const nav = document.querySelector("header nav");
+                const toggle = nav.querySelector(".menu-toggle");
+
+                function closeMenu() {
+                    nav.classList.remove("menu-open");
+                    toggle.setAttribute("aria-expanded", false);
+                    toggle.setAttribute("aria-label", "Open menu");
+                }
+
+                toggle.addEventListener("click", () => {
+                    const open = nav.classList.toggle("menu-open");
+                    toggle.setAttribute("aria-expanded", open);
+                    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+                });
+
+                nav.querySelectorAll(".menu a").forEach(a =>
+                                                        a.addEventListener("click", closeMenu)
+                );
+
+                document.addEventListener("keydown", e => {
+                    if (e.key === "Escape") closeMenu();
+                });
+            }
+        </script>
+    </nav>
+</header>

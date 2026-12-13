@@ -1,0 +1,185 @@
+{{ define "main" }}
+    <main>
+        <div class="video-container">
+            <video src="intro.mp4" autoplay muted loop>
+        </div>
+
+        <section id="services">
+            <h2>Our Services</h2>
+            <div class="card-grid"> 
+                {{ template "card"  ( dict "title" "Architectural Design" "points" (slice  
+                "Building Design" 
+                "Master Planning" 
+                "Renovation & Extensions" 
+                "Sustainable Architecture")) }} 
+                {{ template "card"  ( dict "title" "Project Management" "points" (slice  
+                "Site Supervision" 
+                "Quality Control" 
+                "Timeline Management" 
+                "Contractor Coordination")) }} 
+                {{ template "card"  ( dict "title" "3D Visualization" "points" (slice  
+                "3D Rendering" 
+                "Virtual Walkthroughs" 
+                "Exterior Views" 
+                "Interior Mockups")) }} 
+                {{ template "card"  ( dict "title" "Interior Design" "points" (slice  
+                "Residential Interiors" 
+                "Commercial Spaces" 
+                "Office Design" 
+                "Furniture & Decor")) }} 
+                {{ template "card" ( dict "title" "Map Approval Services" "points" (slice  
+                "DHA Approvals" 
+                "LDA NOC" 
+                "Building Permits" 
+                "Documentation Support")) }} 
+                {{ template "card"  (dict "title" "Consultation & Planning" "points" (slice  
+                "Design Consultation" 
+                "Site Analysis" 
+                "Budget Plannin" 
+                "Material Selection")) }} 
+            </div> 
+        </section>
+
+        <section id="promo">
+            <h2>Need a custom solution? Lets Discuss it.</h2>
+            <button>Contact Us</button>
+        </section>
+
+        <section id="projects">
+            {{/* <h2 style="width: 100%; text-align: center;">Highlighted Works</h2> */}}
+            <div class="projects-grid">
+                {{ template "project-card" (dict "image" "temp-1.png" "name" "Temporary Project" "desc" "Design and construction of a 1 Kanal family villa")}} 
+                {{ template "project-card" (dict "image" "temp-6.webp" "name" "Temporary Project" "desc" "Design and construction of a 1 Kanal family villa")}} 
+                {{ template "project-card" (dict "image" "temp-3.webp" "name" "Temporary Project" "desc" "Design and construction of a 1 Kanal family villa")}} 
+                {{ template "project-card" (dict "image" "temp-2.png" "name" "Temporary Project" "desc" "Design and construction of a 1 Kanal family villa")}} 
+                {{ template "project-card" (dict "image" "temp-4.webp" "name" "Temporary Project" "desc" "Design and construction of a 1 Kanal family villa")}} 
+                {{ template "project-card" (dict "image" "temp-5.png" "name" "Temporary Project" "desc" "Design and construction of a 1 Kanal family villa")}} 
+            </div>
+        </section>
+
+        <section id="promo">
+            <h2>Ready for your next project? Lets Discuss it.</h2>
+            <button>Contact Us</button>
+        </section>
+
+        <section id="process">
+            {{/* <div class="section-heading"> */}}
+                {{/* <span class="muted">01 / HOW WE WORK</span> */}}
+                {{/* <h2>Our Process</h2> */}}
+                {{/* </div> */}}
+
+            <div class="process-grid">
+                <article>
+                    <span class="step">01</span>
+                    <h3>Discovery</h3>
+                    <p>Understanding your vision, requirements, site conditions and project objectives.</p>
+                </article>
+
+                <article>
+                    <span class="step">02</span>
+                    <h3>Planning & Design</h3>
+                    <p>Developing concepts, architectural layouts and detailed design solutions.</p>
+                </article>
+
+                <article>
+                    <span class="step">03</span>
+                    <h3>Development</h3>
+                    <p>Refining designs, preparing documentation and coordinating technical details.</p>
+                </article>
+
+                <article>
+                    <span class="step">04</span>
+                    <h3>Execution</h3>
+                    <p>Managing implementation, monitoring quality and delivering the final project.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="clients">
+            {{/* <div class="section-heading"> */}}
+                {{/*     <span class="muted">02 / OUR PARTNERS</span> */}}
+                {{/*     <h2>Our Clients</h2> */}}
+                {{/* </div> */}}
+
+            <div class="clients-grid">
+                {{ range seq 1 8 }}
+                    <div class="client">
+                        <img src="/clients/{{ . }}.webp"
+                             alt="Client {{ . }}"
+                             loading="lazy">
+                    </div>
+                {{ end }}
+            </div>
+        </section>
+
+
+        {{/* <section id="team"> */}}
+            {{/*     <div class="card-grid"> */}}
+                {{/*         {{ template "team-card" (dict "name" "Haseeb Khalid" "image" "pp.png" "desc" "Head of Experience at Poolside, VP of Design at Vercel, and a senior design leader at HashiCorp and Heroku. Two decades spent designing and building interfaces for developer") }} */}}
+                {{/*         {{ template "team-card" (dict "name" "Haseeb Khalid" "image" "pp.png" "desc" "Head of Experience at Poolside, VP of Design at Vercel, and a senior design leader at HashiCorp and Heroku. Two decades spent designing and building interfaces for developer") }} */}}
+                {{/*         {{ template "team-card" (dict "name" "Haseeb Khalid" "image" "pp.png" "desc" "Head of Experience at Poolside, VP of Design at Vercel, and a senior design leader at HashiCorp and Heroku. Two decades spent designing and building interfaces for developer") }} */}}
+                {{/*         {{ template "team-card" (dict "name" "Haseeb Khalid" "image" "pp.png" "desc" "Head of Experience at Poolside, VP of Design at Vercel, and a senior design leader at HashiCorp and Heroku. Two decades spent designing and building interfaces for developer") }} */}}
+                {{/*     </div> */}}
+            {{/* </section> */}}
+
+
+        <section id="contact">
+            <div>
+                <h2>Let's build something together.</h2>
+                <p>Have a project in mind? We'd like to hear about it.</p>
+            </div>
+
+            <div class="contact-details">
+                <div>
+                    <p>{{ .Site.Params.address }}</p>
+                </div>
+
+                <div>
+                    <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
+                </div>
+
+                <div>
+                    <a href="tel:{{ .Site.Params.phone }}">{{ .Site.Params.phone }}</a>
+                </div>
+
+                <a class="contact-button" href="tel:{{ .Site.Params.phone }}">
+                    Call us ↗
+                </a>
+            </div>
+        </section>
+
+
+    </main>
+{{ end }}
+
+{{ define "card" }}
+    <div class="card">
+        <div>{{ .title }}</div>
+        <ul>
+            {{ range .points }}
+                <li>{{ . }}</li>
+            {{ end }}
+        </ul>
+    </div>
+{{ end }}
+
+{{ define "team-card" }}
+    <div class="team-card">
+        <div class="img-cont"><img src="{{ .image }}" width="384" height="384"/></div>
+        <div>
+            <strong><p>{{ .name }}</p></strong>
+            <p>{{ .desc }}</p>
+        </div>
+    </div>
+{{ end }}
+
+{{ define "project-card" }}
+<a class="project-card" href="/projects/{{ .name | urlize }}">
+    <img src="/projects/{{ .image }}" alt="{{ .name }}" loading="lazy" width="1080" height="1080"/>
+    <div class="project-info">
+        <h3>{{ .name }}</h3>
+        <p>{{ .desc }}</p>
+        <span>View project ↗</span>
+    </div>
+</a>
+{{ end }}
